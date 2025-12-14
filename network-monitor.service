@@ -1,0 +1,13 @@
+[Unit]
+Description=Network Bandwidth Monitor
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/netpeak
+ExecStart=/usr/bin/python3 /opt/netpeak/network_monitor.py --loop 300
+Restart=always
+User=root
+
+[Install]
+WantedBy=multi-user.target
